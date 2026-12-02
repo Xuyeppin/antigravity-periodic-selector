@@ -83,8 +83,8 @@
   <div class="top">
     <div class="brand">
       <div>
-        <h1 id="title">Google Gemini 元素周期表选择器</h1>
-        <div class="sub" id="sub">在输入框选择 Google 模型时自动弹出元素周期表，非 Google 模型保持原样</div>
+        <h1 id="title">Gemini 元素周期表选择器</h1>
+        <div class="sub" id="sub">点击输入框模型按钮秒开元素周期表，全模型与思考程度一站式丝滑切换</div>
       </div>
     </div>
     <div class="controls">
@@ -100,7 +100,7 @@
   <div class="card" id="detail"></div>
 
   <div class="note" id="note">
-    使用方式：在对话输入框选中任意 Google Gemini 模型时，点击模型选择按钮即会展开元素周期表；点击右上角「其他模型 (原列表)」可随时切换回 Claude / GPT 等模型。当前使用非 Google 模型时，模型选择框与原生完全一致。
+    使用方式：点击对话输入框底部的模型按钮即可秒开元素周期表；支持所有元素模型及 Claude / Orchestrator / GPT 等模型的面板内直接切换与思考程度调节。如需查看原始菜单，点击面板右上角「原生列表 ↗」即可。
   </div>
 
   <script src="/elements.js"></script>
@@ -150,6 +150,7 @@
       detail.innerHTML = `
         <div class="card-title">
           <span>#${el.number} ${el.symbol} · ${el.name} (${el.zh})</span>
+          <span class="tag">${el.mass} · ${el.shell}</span>
           <span class="tag">${tag}</span>
         </div>
         <div class="desc">${desc}</div>
