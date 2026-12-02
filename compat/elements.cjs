@@ -122,8 +122,71 @@ module.exports = function createPeriodicElements() {
     [118,'Og','Oganesson','鿫',7,18,'noble'],
   ];
 
-  const ELEMENTS = RAW_ELEMENTS.map(([number, symbol, name, zh, period, group, category]) => ({
-    number, symbol, name, zh, period, group, category,
+  // Standard atomic weights (IUPAC) for Z = 1..118 ([mass] for radioactive elements without terrestrial isotopic abundance)
+  const RAW_MASSES = (
+    '1.008,4.0026,6.94,9.0122,10.81,12.011,14.007,15.999,18.998,20.180,' +
+    '22.990,24.305,26.982,28.085,30.974,32.06,35.45,39.948,' +
+    '39.098,40.078,44.956,47.867,50.942,51.996,54.938,55.845,58.933,58.693,63.546,65.38,69.723,72.630,74.922,78.971,79.904,83.798,' +
+    '85.468,87.62,88.906,91.224,92.906,95.95,[97],101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29,' +
+    '132.91,137.33,138.91,140.12,140.91,144.24,[145],150.36,151.96,157.25,158.93,162.50,164.93,167.26,168.93,173.05,174.97,' +
+    '178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,[209],[210],[222],' +
+    '[223],[226],[227],232.04,231.04,238.03,[237],[244],[243],[247],[247],[251],[252],[257],[258],[259],[266],' +
+    '[267],[268],[269],[270],[277],[278],[281],[282],[285],[286],[289],[290],[293],[294],[294]'
+  ).split(',');
+
+  const SUP_DIGITS = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹' };
+  const toSup = n => String(n).replace(/\d/g, d => SUP_DIGITS[d] || d);
+  const AUFBAU = [
+    ['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],
+    ['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],
+    ['7s',2],['5f',14],['6d',10],['7p',6],
+  ];
+  const SHELL_OVERRIDES = {
+    24:'[Ar] 3d⁵ 4s¹', 29:'[Ar] 3d¹⁰ 4s¹',
+    41:'[Kr] 4d⁴ 5s¹', 42:'[Kr] 4d⁵ 5s¹', 44:'[Kr] 4d⁷ 5s¹', 45:'[Kr] 4d⁸ 5s¹', 46:'[Kr] 4d¹⁰', 47:'[Kr] 4d¹⁰ 5s¹',
+    57:'[Xe] 5d¹ 6s²', 58:'[Xe] 4f¹ 5d¹ 6s²', 64:'[Xe] 4f⁷ 5d¹ 6s²',
+    78:'[Xe] 4f¹⁴ 5d⁹ 6s¹', 79:'[Xe] 4f¹⁴ 5d¹⁰ 6s¹',
+    89:'[Rn] 6d¹ 7s²', 90:'[Rn] 6d² 7s²', 91:'[Rn] 5f² 6d¹ 7s²', 92:'[Rn] 5f³ 6d¹ 7s²',
+    93:'[Rn] 5f⁴ 6d¹ 7s²', 96:'[Rn] 5f⁷ 6d¹ 7s²', 103:'[Rn] 5f¹⁴ 7s² 7p¹', 111:'[Rn] 5f¹⁴ 6d¹⁰ 7s¹',
+  };
+  const NOBLE_CORES = [
+    { z: 86, tag: '[Rn]', skip: new Set(['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p']) },
+    { z: 54, tag: '[Xe]', skip: new Set(['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p']) },
+    { z: 36, tag: '[Kr]', skip: new Set(['1s','2s','2p','3s','3p','4s','3d','4p']) },
+    { z: 18, tag: '[Ar]', skip: new Set(['1s','2s','2p','3s','3p']) },
+    { z: 10, tag: '[Ne]', skip: new Set(['1s','2s','2p']) },
+    { z: 2,  tag: '[He]', skip: new Set(['1s']) },
+  ];
+  const ORB_RANK = { s: 0, f: 1, d: 2, p: 3 };
+
+  function buildElectronConfig(z) {
+    if (SHELL_OVERRIDES[z]) return SHELL_OVERRIDES[z];
+    let rem = z;
+    const filled = [];
+    for (const [sub, cap] of AUFBAU) {
+      if (rem <= 0) break;
+      const n = Math.min(rem, cap);
+      filled.push([sub, n]);
+      rem -= n;
+    }
+    const core = NOBLE_CORES.find(c => z > c.z);
+    const valence = (core ? filled.filter(([sub]) => !core.skip.has(sub)) : filled)
+      .sort((a, b) => (Number(a[0][0]) - Number(b[0][0])) || (ORB_RANK[a[0][1]] - ORB_RANK[b[0][1]]))
+      .map(([sub, n]) => `${sub}${toSup(n)}`)
+      .join(' ');
+    return core ? `${core.tag} ${valence}` : valence;
+  }
+
+  const ELEMENTS = RAW_ELEMENTS.map(([number, symbol, name, zh, period, group, category], idx) => ({
+    number,
+    symbol,
+    name,
+    zh,
+    period,
+    group,
+    category,
+    mass: RAW_MASSES[idx] || String(number * 2),
+    shell: buildElectronConfig(number),
   }));
 
   const BY_NUMBER = new Map(ELEMENTS.map(e => [e.number, e]));
