@@ -13,14 +13,29 @@ const require = createRequire(import.meta.url);
 const createElements = require('../compat/elements.cjs');
 const E = createElements();
 
-test('Periodic table contains all 118 elements with unique atomic numbers', () => {
+test('Periodic table contains all 118 elements with unique atomic numbers, IUPAC masses, and electron shells', () => {
   assert.equal(E.ELEMENTS.length, 118);
   assert.equal(E.BY_NUMBER.size, 118);
   assert.equal(E.BY_NUMBER.get(1).symbol, 'H');
+  assert.equal(E.BY_NUMBER.get(1).mass, '1.008');
+  assert.equal(E.BY_NUMBER.get(1).shell, '1s¹');
   assert.equal(E.BY_NUMBER.get(6).symbol, 'C');
+  assert.equal(E.BY_NUMBER.get(6).mass, '12.011');
+  assert.equal(E.BY_NUMBER.get(6).shell, '[He] 2s² 2p²');
   assert.equal(E.BY_NUMBER.get(10).symbol, 'Ne');
   assert.equal(E.BY_NUMBER.get(18).symbol, 'Ar');
+  assert.equal(E.BY_NUMBER.get(18).shell, '[Ne] 3s² 3p⁶');
+  assert.equal(E.BY_NUMBER.get(24).shell, '[Ar] 3d⁵ 4s¹'); // Cr anomaly
+  assert.equal(E.BY_NUMBER.get(29).shell, '[Ar] 3d¹⁰ 4s¹'); // Cu anomaly
+  assert.equal(E.BY_NUMBER.get(79).mass, '196.97');         // Au Gold exact IUPAC weight
+  assert.equal(E.BY_NUMBER.get(79).shell, '[Xe] 4f¹⁴ 5d¹⁰ 6s¹');
   assert.equal(E.BY_NUMBER.get(118).symbol, 'Og');
+  assert.equal(E.BY_NUMBER.get(118).mass, '[294]');
+  assert.equal(E.BY_NUMBER.get(118).shell, '[Rn] 5f¹⁴ 6d¹⁰ 7s² 7p⁶');
+  for (const el of E.ELEMENTS) {
+    assert.ok(el.mass && el.mass.length >= 3, `Missing mass for Z=${el.number}`);
+    assert.ok(el.shell && el.shell.length >= 2, `Missing shell for Z=${el.number}`);
+  }
 });
 
 test('Google vs non-Google model classification keeps non-Google models untouched', () => {
