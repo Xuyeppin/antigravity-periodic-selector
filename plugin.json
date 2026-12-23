@@ -2,6 +2,6 @@
   "name": "antigravity-periodic-selector",
   "display_name": "Periodic Model Selector",
   "description": "Zero-jank interactive Periodic Table model & thinking-effort selector for Antigravity.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "logo": "assets/logo.svg"
 }
