@@ -1899,8 +1899,8 @@ module.exports = function installAgPeriodicSelector() {
       }
       .basin-chip {
         position: relative;
-        display: flex; align-items: center; justify-content: space-between; gap: 4px;
-        padding: 4px 7px; border-radius: 7px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; gap: 4px;
+        padding: 5px 8px; border-radius: 7px; cursor: pointer;
         border: 1px solid color-mix(in srgb, var(--el-accent, #4F7DF3) 42%, ${border});
         background: color-mix(in srgb, var(--el-accent, #4F7DF3) ${dark ? '14%' : '10%'}, ${dark ? 'rgba(15,18,28,0.7)' : '#ffffff'});
         color: ${fg}; font-size: 10.5px; font-weight: 700;
@@ -1934,7 +1934,6 @@ module.exports = function installAgPeriodicSelector() {
       .basin-chip.orch-ineligible { opacity: 0.34; cursor: not-allowed; }
       .basin-chip.disabled-model { opacity: 0.62; border-style: dashed; }
       .bc-sym { font-weight: 850; font-size: 11.5px; }
-      .bc-name { font-size: 9.5px; color: ${muted}; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
       .cell {
         position: relative; aspect-ratio: 1 / 1.1; min-height: 37px;
@@ -2029,18 +2028,22 @@ module.exports = function installAgPeriodicSelector() {
       .cell .sym { font-size: 13.5px; font-weight: 800; line-height: 1.05; margin-top: 3px; letter-spacing: -0.02em; }
       .cell .name { font-size: 7.5px; line-height: 1.1; opacity: 0.84; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-      /* Integrated Element Spotlight + Effort Slider Card */
+      /* Integrated Single-Row Element Spotlight + Effort Slider Card */
       .spotlight {
         position: relative; z-index: 1;
-        display: flex; flex-direction: column; gap: 9px;
-        padding: 11px 14px; border-radius: 14px;
+        display: flex; flex-direction: column; gap: 8px;
+        padding: 9px 13px; border-radius: 14px;
         background: ${cardBg};
         border: 1px solid ${border};
         box-shadow: 0 1px 0 rgba(255,255,255,${dark ? '0.06' : '0.85'}) inset;
         margin-bottom: 8px;
       }
-      .spot-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-      .spot-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+      .spot-main-row {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 12px; flex-wrap: nowrap; min-width: 0;
+      }
+      .spot-top { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+      .spot-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
       .spot-tile {
         position: relative;
         width: 46px; height: 46px; border-radius: 11px; flex-shrink: 0;
@@ -2175,23 +2178,26 @@ module.exports = function installAgPeriodicSelector() {
       /* Animated Pill Track with Inner Step Dots + Gliding Pure White Circular Thumb */
       .effort-dock {
         --track-empty: ${dark ? 'rgba(148, 163, 184, 0.22)' : '#E5E7EB'};
-        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-        padding: 9px 14px; border-radius: 11px;
+        width: ${state.lang === 'zh' ? '342px' : '376px'};
+        flex: 0 0 ${state.lang === 'zh' ? '342px' : '376px'};
+        display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;
+        padding: 6px 12px; border-radius: 11px;
         background: ${dark ? 'rgba(12, 15, 24, 0.65)' : 'rgba(255, 255, 255, 0.90)'};
         border: 1px solid color-mix(in srgb, var(--eff-color, #4F7DF3) 40%, ${border});
         box-shadow: 0 2px 14px color-mix(in srgb, var(--eff-color, #4F7DF3) 10%, transparent);
         transition: border-color 220ms ease, box-shadow 220ms ease;
       }
-      .ef-left-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-      .ef-label-col { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-      .ef-label { font-size: 11.5px; font-weight: 750; color: ${fg}; }
+      .ef-left-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+      .ef-label-col { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+      .ef-label { font-size: 11px; font-weight: 750; color: ${fg}; white-space: nowrap; }
       @keyframes agEffortFlow {
         0%   { background-position: 200% 50%; }
         100% { background-position: 0% 50%; }
       }
       .ef-badge {
         position: relative; overflow: hidden;
-        font-size: 10.5px; font-weight: 750; padding: 2px 10px; border-radius: 99px;
+        min-width: ${state.lang === 'zh' ? '44px' : '56px'}; text-align: center; flex-shrink: 0;
+        font-size: 10.5px; font-weight: 750; padding: 2px 8px; border-radius: 99px;
         color: #fff; background-color: var(--eff-color, #4F7DF3);
         box-shadow: 0 2px 8px var(--eff-glow, rgba(79, 125, 243, 0.35));
         transition: background-color 240ms ease, box-shadow 240ms ease;
@@ -2207,7 +2213,7 @@ module.exports = function installAgPeriodicSelector() {
       }
       .ef-badge > span { position: relative; z-index: 1; }
       .ef-hint { font-size: 10.5px; color: ${muted}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .ef-slider-col { width: 236px; max-width: 100%; flex: 0 1 236px; display: flex; flex-direction: column; gap: 5px; user-select: none; }
+      .ef-slider-col { width: 210px; max-width: 100%; flex: 0 0 210px; display: flex; flex-direction: column; gap: 3px; user-select: none; }
       .ef-track-wrap {
         position: relative; width: 100%; height: 24px;
         display: flex; align-items: center; cursor: pointer; touch-action: none;
@@ -2359,11 +2365,21 @@ module.exports = function installAgPeriodicSelector() {
         .basin-chip { padding: 3px 5px; font-size: 9.5px; }
         .bc-sym { font-size: 10.5px; }
         .bc-name { display: none; }
-        .spotlight { padding: 10px 11px; gap: 8px; }
-        .spot-tile { width: 44px; height: 44px; }
-        .spot-tile .t-sym { font-size: 16px; }
-        .effort-dock { padding: 8px 11px; gap: 10px; }
-        .ef-slider-col { width: 204px; flex: 0 1 204px; }
+        .spotlight { padding: 8px 10px; gap: 7px; }
+        .spot-main-row { gap: 9px; }
+        .spot-tile { width: 42px; height: 42px; }
+        .spot-tile .t-sym { font-size: 15.5px; }
+        .effort-dock {
+          width: ${state.lang === 'zh' ? '306px' : '334px'};
+          flex: 0 0 ${state.lang === 'zh' ? '306px' : '334px'};
+          padding: 5px 10px; gap: 8px;
+        }
+        .ef-slider-col { width: 184px; flex: 0 0 184px; }
+      }
+      @container (max-width: 600px) {
+        .spot-main-row { flex-wrap: wrap; gap: 7px; }
+        .effort-dock { width: 100%; flex: 1 1 100%; }
+        .ef-slider-col { width: 204px; flex: 0 0 204px; }
       }
       @container (max-width: 540px) {
         .header { margin-bottom: 7px; }
@@ -2384,8 +2400,8 @@ module.exports = function installAgPeriodicSelector() {
         .spot-tile .t-sym { font-size: 14px; margin-top: 0; }
         .spot-title { font-size: 12px; }
         .orch-split-grid { grid-template-columns: 1fr; gap: 7px; }
-        .effort-dock { padding: 7px 10px; gap: 8px; }
-        .ef-slider-col { width: 100%; flex: 1 1 100%; }
+        .effort-dock { padding: 6px 10px; gap: 8px; }
+        .ef-slider-col { width: 184px; max-width: 60%; flex: 0 0 184px; }
       }
 
       /* Responsive vertical tightening when Antigravity window height shrinks */
@@ -2394,9 +2410,9 @@ module.exports = function installAgPeriodicSelector() {
       .popover[data-compact-h="1"] .grid { gap: 2.5px; margin-bottom: 8px; }
       .popover[data-compact-h="1"] .cell { min-height: 30px; }
       .popover[data-compact-h="1"] .cell .sym { font-size: 12px; }
-      .popover[data-compact-h="1"] .spotlight { padding: 9px 11px; gap: 7px; margin-bottom: 6px; }
+      .popover[data-compact-h="1"] .spotlight { padding: 7px 11px; gap: 6px; margin-bottom: 6px; }
       .popover[data-compact-h="1"] .spot-tile { width: 42px; height: 42px; }
-      .popover[data-compact-h="1"] .effort-dock { padding: 7px 11px; }
+      .popover[data-compact-h="1"] .effort-dock { padding: 5px 10px; gap: 9px; }
 
       .popover[data-compact-h="2"] { padding: 9px 12px 8px; }
       .popover[data-compact-h="2"] .header { margin-bottom: 5px; }
@@ -2405,9 +2421,9 @@ module.exports = function installAgPeriodicSelector() {
       .popover[data-compact-h="2"] .cell { min-height: 25px; }
       .popover[data-compact-h="2"] .cell .sym { font-size: 10.5px; margin-top: 1px; }
       .popover[data-compact-h="2"] .cell .name { display: none; }
-      .popover[data-compact-h="2"] .spotlight { padding: 8px 10px; gap: 6px; margin-bottom: 5px; }
+      .popover[data-compact-h="2"] .spotlight { padding: 6px 10px; gap: 5px; margin-bottom: 5px; }
       .popover[data-compact-h="2"] .spot-tile { width: 38px; height: 38px; }
-      .popover[data-compact-h="2"] .effort-dock { padding: 6px 10px; }
+      .popover[data-compact-h="2"] .effort-dock { padding: 4px 9px; gap: 8px; }
       .popover[data-compact-h="2"] .footer { margin-top: 5px; }
     `;
   }
@@ -2798,13 +2814,12 @@ module.exports = function installAgPeriodicSelector() {
       const accent = draft ? getElementOrBrandAccent(draft.elementNum, draft.modelBase) : '#8B5CF6';
       auraColor = accent;
       const el = draft?.elementNum ? E.BY_NUMBER.get(draft.elementNum) : null;
-      const bm = draft ? getBrandMeta(draft.modelBase) : getBrandMeta('Orchestrator');
       const displayTitle = el
         ? `${draft.modelBase} (${el.zh})`
         : (draft?.modelBase || 'Orchestrator');
       const shellOrBrandTag = el
         ? `<span class="tag-shell">${escapeHtml(el.shell || `#${el.number}`)}</span>`
-        : `<span class="tag" style="--el-accent:${bm.accent};">${escapeHtml(state.lang === 'zh' ? bm.zhTag : bm.enTag)}</span>`;
+        : '';
 
       wizardBarHtml = isStep1
         ? `
@@ -2844,9 +2859,7 @@ module.exports = function installAgPeriodicSelector() {
         </div>
       `;
 
-      sliderTitle = draft
-        ? (el ? `${el.symbol} (${el.zh}) · ${t('effortTitle')}` : `${draft.modelBase} · ${t('effortTitle')}`)
-        : t('effortTitle');
+      sliderTitle = t('effortTitle');
       sliderId = `orch-${state.orchStep}:${draft?.modelBase || 'none'}`;
       steps = getOrchDraftEffortSteps(pool, draft, chosenOpt => {
         if (isStep1) state.orchDraftPlanner = chosenOpt;
@@ -2886,7 +2899,6 @@ module.exports = function installAgPeriodicSelector() {
             <div class="spot-text">
               <div class="spot-title">
                 <span>${escapeHtml(displayName)}</span>
-                <span class="tag" style="--el-accent:${bm.accent};">${escapeHtml(state.lang === 'zh' ? bm.zhTag : bm.enTag)}</span>
                 ${previewOther.disabled ? `<span class="tag tag-disabled">${escapeHtml(t('disabledBadge'))}</span>` : ''}
                 ${isCur ? `<span class="tag tag-active">${escapeHtml(t('currentBadge'))}</span>` : ''}
               </div>
@@ -2904,9 +2916,6 @@ module.exports = function installAgPeriodicSelector() {
         auraColor = focusAccent;
         const massText = focusEl.mass || (focusEl.number * 2.02).toFixed(2);
         const shellText = focusEl.shell || `#${focusEl.number} · P${focusEl.period} G${focusEl.group}`;
-        const focusTag = focusModels.length
-          ? (focusMeta ? (state.lang === 'zh' ? focusMeta.zhTag : focusMeta.enTag) : t('availableBadge'))
-          : t('unavailableBadge');
 
         topHtml = `
           <div class="spot-left">
@@ -2919,7 +2928,7 @@ module.exports = function installAgPeriodicSelector() {
               <div class="spot-title">
                 <span>${escapeHtml(focusEl.name)} (${escapeHtml(focusEl.zh)})</span>
                 <span class="tag-shell">${escapeHtml(shellText)}</span>
-                <span class="tag" style="--el-accent:${focusAccent};">${escapeHtml(focusTag)}</span>
+                ${!focusModels.length ? `<span class="tag tag-disabled">${escapeHtml(t('unavailableBadge'))}</span>` : ''}
                 ${isDisabledModel ? `<span class="tag tag-disabled">${escapeHtml(t('disabledBadge'))}</span>` : ''}
                 ${focusEl.number === activeNum ? `<span class="tag tag-active">${escapeHtml(t('currentBadge'))}</span>` : ''}
               </div>
@@ -2930,14 +2939,13 @@ module.exports = function installAgPeriodicSelector() {
 
       if (activeOther && !state.selectedElementNum) {
         sliderModel = activeOther;
-        sliderTitle = `${activeOther.label} · ${t('effortTitle')}`;
+        sliderTitle = t('effortTitle');
         sliderId = `m:${activeOther.modelBase}`;
       } else {
         const fallbackFocusNum = state.hoveredElementNum || (byAtomic.size ? byAtomic.keys().next().value : 10);
         const sliderNum = state.selectedElementNum || activeNum || fallbackFocusNum;
-        const sliderElInfo = sliderNum ? E.BY_NUMBER.get(sliderNum) : null;
         sliderModel = sliderNum ? (byAtomic.get(sliderNum)?.[0] || null) : null;
-        sliderTitle = sliderElInfo ? `${sliderElInfo.symbol} (${sliderElInfo.zh}) · ${t('effortTitle')}` : t('effortTitle');
+        sliderTitle = t('effortTitle');
         sliderId = `el:${sliderNum || 0}`;
       }
 
@@ -3005,8 +3013,10 @@ module.exports = function installAgPeriodicSelector() {
 
     spot.innerHTML = `
       ${wizardBarHtml}
-      <div class="spot-top">${topHtml}</div>
-      ${dockHtml}
+      <div class="spot-main-row">
+        <div class="spot-top">${topHtml}</div>
+        ${dockHtml}
+      </div>
     `;
 
     if (steps.length >= 2) {
@@ -3140,10 +3150,8 @@ module.exports = function installAgPeriodicSelector() {
             const accent = meta?.accent || '#4F7DF3';
             const isDisabled = Boolean(list[0]?.disabled);
             const isActive = state.orchStep === 'idle' && num === activeNum;
-            const tagText = meta ? (state.lang === 'zh' ? meta.zhTag : meta.enTag) : el.name;
             return `<button type="button" class="basin-chip ${isActive ? 'active' : ''} ${isDisabled ? 'disabled-model' : ''}" data-basin-num="${num}" style="--el-accent:${accent};">
               <span class="bc-sym">${el.number} ${el.symbol}</span>
-              <span class="bc-name">${escapeHtml(tagText)}</span>
             </button>`;
           }).join('')}
         </div>
